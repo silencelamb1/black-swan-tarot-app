@@ -1,0 +1,727 @@
+/* 黑天鹅塔罗牌应用 - 主样式文件 */
+
+:root {
+  /* 色彩系统 - 黑天鹅主题色 */
+  --color-primary: #2a1b3d;     /* 深紫黑 - 主背景 */
+  --color-secondary: #413b6b;   /* 深紫蓝 - 次要背景 */
+  --color-accent: #9d8bff;      /* 淡紫色 - 强调色 */
+  --color-gold: #ffd700;        /* 金色 - 高亮 */
+  --color-text: #e0d6ff;        /* 浅紫色 - 文字 */
+  --color-text-secondary: #b8a9ff; /* 次要文字 */
+  --color-border: #4a3f7a;      /* 边框色 */
+  --color-success: #4caf50;     /* 成功 */
+  --color-warning: #ff9800;     /* 警告 */
+  --color-error: #f44336;       /* 错误 */
+
+  /* 字体系统 */
+  --font-serif: 'Noto Serif SC', serif;
+  --font-sans: 'Inter', sans-serif;
+
+  /* 间距系统 */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 阴影 */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(157, 139, 255, 0.5);
+
+  /* 动画时间 */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* 重置和基础样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 加载屏幕 */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity var(--duration-slow) ease-out;
+}
+
+.loading-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-xl);
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid rgba(157, 139, 255, 0.3);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  margin: 0 auto var(--space-lg);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.loading-content h1 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-md);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.loading-content p {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+.loading-progress {
+  width: 100%;
+  height: 4px;
+  background: rgba(157, 139, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+  transition: width 0.5s ease-out;
+  border-radius: 2px;
+}
+
+/* WebGL错误提示 */
+#webgl-error {
+  background: var(--color-primary);
+}
+
+#webgl-error h2 {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-gold);
+}
+
+#webgl-error p {
+  margin-bottom: var(--space-sm);
+  max-width: 500px;
+}
+
+/* 工具类 */
+.hidden {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+
+  .loading-content {
+    padding: var(--space-lg);
+  }
+
+  .loading-content h1 {
+    font-size: 2rem;
+  }
+
+  /* 主界面响应式调整 */
+  #ui-container {
+    z-index: 20;
+  }
+
+  /* 底部面板 - 移动端调整 */
+  #bottom-panel {
+    height: 160px !important;
+    z-index: 25;
+  }
+
+  /* 对话界面移动端优化 */
+  #dialogue-container {
+    padding: 12px;
+  }
+
+  #dialogue-content {
+    font-size: 14px;
+    min-height: 50px;
+  }
+
+  /* 输入区域移动端优化 */
+  #dialogue-input {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  /* 左右侧边栏 - 移动端全屏显示 */
+  #left-sidebar, #right-panel {
+    position: fixed !important;
+    width: 100% !important;
+    height: 100vh !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 100 !important;
+    border-radius: 0 !important;
+  }
+
+  /* 右侧面板在移动端也是全屏 */
+  #right-panel {
+    left: 0 !important;
+  }
+
+  /* 中心叠加层移动端调整 */
+  #center-overlay {
+    bottom: 160px !important;
+  }
+
+  /* 欢迎界面移动端优化 */
+  #greeting-screen, #completion-screen, #error-screen {
+    max-width: 90% !important;
+    padding: 24px !important;
+  }
+
+  /* 控制按钮移动端优化 */
+  .loading-content button {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+}
+
+/* 平板设备 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    font-size: 15px;
+  }
+
+  #left-sidebar {
+    width: 240px !important;
+  }
+
+  #right-panel {
+    width: 280px !important;
+  }
+
+  #bottom-panel {
+    height: 200px !important;
+  }
+}
+
+/* 大屏幕优化 */
+@media (min-width: 1600px) {
+  #left-sidebar {
+    width: 320px !important;
+  }
+
+  #right-panel {
+    width: 360px !important;
+  }
+
+  #bottom-panel {
+    height: 260px !important;
+  }
+}
+
+/* 触摸设备优化 */
+@media (hover: none) and (pointer: coarse) {
+  /* 增大触摸目标 */
+  button, .setting-toggle {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* 禁用悬停效果 */
+  .memory-card:hover {
+    transform: none;
+  }
+
+  /* 移动端滑动条样式优化 */
+  input[type="range"] {
+    height: 8px;
+  }
+
+  /* 移动端输入框优化 */
+  input[type="text"], select {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  /* 防止iOS缩放 */
+  textarea, input[type="text"], input[type="number"] {
+    font-size: 16px;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: #9d8bff;
+    --color-accent: #b8a9ff;
+  }
+
+  #ui-container > div {
+    border: 2px solid var(--color-border) !important;
+  }
+}
+
+/* 减少动画模式（尊重用户偏好） */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 深色模式（虽然应用默认深色，但支持系统偏好） */
+@media (prefers-color-scheme: light) {
+  /* 保持深色主题以维持黑天鹅氛围 */
+  /* 未来可以添加浅色主题切换支持 */
+}
+
+/* 命途推荐组件样式 */
+.fate-recommendation-container {
+  background: rgba(26, 16, 41, 0.8);
+  border: 1px solid rgba(157, 139, 255, 0.3);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+  animation: fadeIn var(--duration-normal) ease-out;
+}
+
+.fate-recommendation-title {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  text-align: center;
+  border-bottom: 1px solid rgba(157, 139, 255, 0.2);
+  padding-bottom: var(--space-sm);
+}
+
+.fate-path-card {
+  background: rgba(42, 27, 61, 0.6);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid var(--color-gold);
+  transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+}
+
+.fate-path-card.secondary {
+  border-left-color: var(--color-accent);
+}
+
+.fate-path-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.fate-path-label {
+  font-size: 0.75rem;
+  color: var(--color-gold);
+  margin-bottom: var(--space-xs);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.fate-path-card.secondary .fate-path-label {
+  color: var(--color-accent);
+}
+
+.fate-path-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.fate-path-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.fate-path-score {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-gold);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.fate-path-card.secondary .fate-path-score {
+  color: var(--color-accent);
+}
+
+.fate-path-progress-container {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: var(--space-sm);
+}
+
+.fate-path-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold), #ffa500);
+  border-radius: 3px;
+  transition: width var(--duration-normal) ease;
+}
+
+.fate-path-card.secondary .fate-path-progress-bar {
+  background: linear-gradient(90deg, var(--color-accent), #6d5acf);
+}
+
+.confidence-indicator {
+  background: rgba(42, 27, 61, 0.6);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid #32CD32;
+}
+
+.confidence-label {
+  font-size: 0.75rem;
+  color: #32CD32;
+  margin-bottom: var(--space-xs);
+  font-weight: 500;
+}
+
+.confidence-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.confidence-progress-container {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.confidence-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #32CD32, #228B22);
+  border-radius: 3px;
+  transition: width var(--duration-normal) ease;
+}
+
+.aeons-section {
+  background: rgba(42, 27, 61, 0.6);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid #00BFFF;
+}
+
+.aeons-label {
+  font-size: 0.75rem;
+  color: #00BFFF;
+  margin-bottom: var(--space-md);
+  font-weight: 500;
+}
+
+.aeon-card {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.aeon-card:last-child {
+  margin-bottom: 0;
+}
+
+.aeon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xs);
+}
+
+.aeon-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.aeon-concept {
+  font-size: 0.6875rem;
+  color: #00BFFF;
+  background: rgba(0, 191, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.aeon-description {
+  font-size: 0.6875rem;
+  color: rgba(224, 214, 255, 0.7);
+  line-height: 1.4;
+  margin-top: var(--space-xs);
+}
+
+.ending-section {
+  background: rgba(42, 27, 61, 0.6);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid #FF69B4;
+}
+
+.ending-label {
+  font-size: 0.75rem;
+  color: #FF69B4;
+  margin-bottom: var(--space-md);
+  font-weight: 500;
+}
+
+.ending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-sm);
+}
+
+.ending-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.ending-confidence {
+  font-size: 0.75rem;
+  color: #FF69B4;
+  background: rgba(255, 105, 180, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.ending-reasons-title {
+  font-size: 0.6875rem;
+  color: rgba(224, 214, 255, 0.6);
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+}
+
+.ending-reason {
+  font-size: 0.6875rem;
+  color: rgba(224, 214, 255, 0.7);
+  margin-left: var(--space-md);
+  line-height: 1.4;
+}
+
+/* 命途颜色主题 */
+.fate-path-preservation { --fate-color: #FF9900; }
+.fate-path-remembrance { --fate-color: #00BFFF; }
+.fate-path-hunt { --fate-color: #32CD32; }
+.fate-path-erudition { --fate-color: #4169E1; }
+.fate-path-harmony { --fate-color: #FF69B4; }
+.fate-path-nihility { --fate-color: #4B0082; }
+.fate-path-destruction { --fate-color: #DC143C; }
+.fate-path-elation { --fate-color: #FFD700; }
+
+/* 命途推荐弹窗样式 */
+#fate-recommendation-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 60px;
+  opacity: 0;
+  transition: opacity var(--duration-normal) ease;
+}
+
+#fate-recommendation-popup {
+  position: relative;
+  background: rgba(42, 27, 61, 0.98);
+  border: 1px solid rgba(157, 139, 255, 0.4);
+  border-radius: var(--radius-xl);
+  width: 90%;
+  max-width: 600px;
+  max-height: 70vh;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-lg);
+  animation: slideInDown var(--duration-normal) ease-out;
+  pointer-events: auto;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#fate-recommendation-popup h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 0;
+}
+
+/* 弹窗标题栏 */
+#fate-recommendation-popup .title-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+  border-bottom: 1px solid rgba(157, 139, 255, 0.2);
+}
+
+/* 弹窗内容区域 */
+#fate-recommendation-popup .content-area {
+  padding: var(--space-lg);
+}
+
+/* 关闭按钮 */
+#fate-recommendation-popup .close-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(157, 139, 255, 0.2);
+  color: var(--color-accent);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--duration-fast) ease;
+}
+
+#fate-recommendation-popup .close-button:hover {
+  background: rgba(157, 139, 255, 0.4);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  #fate-recommendation-overlay {
+    padding-top: 40px;
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  #fate-recommendation-popup {
+    width: 100%;
+    max-height: 80vh;
+  }
+
+  #fate-recommendation-popup h3 {
+    font-size: 1.125rem;
+  }
+}

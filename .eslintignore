@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.js
+*.min.js
+*.d.ts
+coverage/
+*.log
+
+# 构建产物
+build/
+out/
+public/
+
+# 配置文件
+vite.config.*.ts
+
+# 其他
+.DS_Store
+.env
+.env.local
+.env.*.local

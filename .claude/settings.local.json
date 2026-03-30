@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.siliconflow.cn)",
+      "Bash(openspec status --change \"black-swan-tarot-app\" --json)",
+      "Bash(openspec instructions design --change \"black-swan-tarot-app\" --json)",
+      "Bash(openspec instructions specs --change \"black-swan-tarot-app\" --json)",
+      "Bash(openspec instructions tasks --change \"black-swan-tarot-app\" --json)",
+      "Bash(openspec status --change \"black-swan-tarot-app\")",
+      "Bash(openspec list --json)",
+      "Bash(openspec instructions apply --change \"black-swan-tarot-app\" --json)",
+      "Bash(git init)",
+      "Bash(curl -s \"http://localhost:7860/gradio_api/\")",
+      "Bash(curl -s \"http://localhost:7860/gradio_api/openapi.json\")",
+      "Bash(curl -s \"http://localhost:7860/gradio_api/info\")",
+      "Bash(curl -s -X POST \"http://localhost:7860/gradio_api/upload\" -H \"Content-Type: multipart/form-data\" -F \"file=@static/humanVoice/blackv.wav\")",
+      "Bash(curl -s -X POST \"http://localhost:7860/upload\" -H \"Content-Type: multipart/form-data\" -F \"files=@static/humanVoice/blackv.wav\")",
+      "Bash(curl -s -X POST \"http://localhost:7860/run/gen_single\" -H \"Content-Type: application/json\" -d \"{\"\"emo_control_method\"\": \"\"与音色参考音频相同\"\", \"\"text\"\": \"\"测试语音生成\"\", \"\"emo_weight\"\": 0.8}\")",
+      "Bash(curl -s -X POST \"http://localhost:7860/gradio_api/run/gen_single\" -H \"Content-Type: application/json\" -d \"{\"\"emo_control_method\"\": \"\"与音色参考音频相同\"\", \"\"text\"\": \"\"测试语音生成\"\", \"\"emo_weight\"\": 0.8}\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git config:*)",
+      "Bash(git remote:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(git rm:*)"
+    ],
+    "additionalDirectories": [
+      "F:\\workspaceAi\\claudecodeTest\\.git"
+    ]
+  }
+}

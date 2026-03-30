@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>牢鹅塔罗牌占卜课堂</title>
+  <link rel="icon" type="image/svg+xml" href="/vite.svg">
+  <meta name="description" content="沉浸式牢鹅塔罗牌占卜，结合3D交互与AI对话">
+
+  <!-- 预加载关键字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Three.js性能提示 -->
+  <meta name="webgl" content="required">
+  <meta name="webgl:version" content="2.0">
+</head>
+<body>
+  <div id="app">
+    <!-- 应用将由JavaScript动态渲染 -->
+    <div class="loading-screen">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <h1>记忆殿堂</h1>
+        <p>正在准备塔罗牌占卜体验...</p>
+        <div class="loading-progress">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WebGL不支持提示 -->
+  <div id="webgl-error" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0a14; color: #e0d6ff;align-items: center; justify-content: center; text-align: center; padding: 2rem; z-index: 1000;">
+    <div>
+      <h2>⚠️ 浏览器不支持WebGL</h2>
+      <p>黑天鹅塔罗牌占卜需要WebGL 2.0支持才能运行。</p>
+      <p>请更新您的浏览器或使用支持WebGL的浏览器（如Chrome、Edge、Firefox等）。</p>
+      <p>如果已支持WebGL但仍有问题，请检查显卡驱动是否最新。</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

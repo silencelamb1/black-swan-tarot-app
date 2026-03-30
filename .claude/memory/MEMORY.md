@@ -1,0 +1,1 @@
+- [Black Swan Tarot App](black_swan_tarot_app.md) — A Honkai Star Rail themed interactive tarot divination app with 3D, AI dialogue, and voice synthesis

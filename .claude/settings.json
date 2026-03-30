@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l openspec/changes/black-swan-tarot-app/specs/*/spec.md)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npm install)",
+      "Bash(npm view tween.js version)",
+      "Bash(npm run type-check)",
+      "Bash(timeout 10 npm run dev)",
+      "Bash(npm run lint)",
+      "Bash(timeout 5 npm run dev)",
+      "Bash(npm run dev)",
+      "Bash(npm install @types/three@^0.169.0 three@^0.169.0 --save)",
+      "Bash(npm list @types/tween.js)",
+      "Bash(npm install --save-dev @types/tween.js)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :5173)",
+      "Bash(tasklist)",
+      "Bash(findstr node)",
+      "Bash(wmic process where \"name=''node.exe''\" get processid,commandline)",
+      "Bash(findstr vite)",
+      "Bash(powershell.exe \"Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_Path -like ''*claudecodeTest*'' } | Select-Object Id, ProcessName, Path | Format-Table\")",
+      "Bash(powershell.exe \"netstat -ano | findstr :5173\")",
+      "Bash(npm run build)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(findstr :300[01])"
+    ],
+    "additionalDirectories": [
+      "F:\\workspaceAi\\claudecodeTest\\.claude",
+      "F:\\workspaceAi\\claudecodeTest\\static\\doc"
+    ]
+  }
+}
